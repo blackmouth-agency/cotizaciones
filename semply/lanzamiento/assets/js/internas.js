@@ -4,7 +4,7 @@
   var hero = $('.p-hero');
   S.iniciarComun(function () { return hero ? hero.offsetHeight - 90 : 40; });
   var b = $('.js-burst-p');
-  if (b) b.outerHTML = { nosotros: S.burst('100%<small>virtual</small>', '#FFC225', '#373435', 130), oferta: S.burst('1.200<small>horas</small>', '#FFC225', '#373435', 140), funciona: S.burst('5<small>pasos</small>', '#F10E3B', '#fff', 130), preguntas: S.burst('¿?', '#FFC225', '#373435', 120), inscripcion: S.burst('¡Abiertas!', '#F10E3B', '#fff', 130), contacto: S.burst('Hola<small>¿qué tal?</small>', '#FFC225', '#373435', 120), gracias: S.burst('¡Listo!', '#FFC225', '#373435', 130), noexiste: S.burst('404', '#FFC225', '#373435', 130) }[pag] || '';
+  if (b) b.outerHTML = { nosotros: S.burst('100%<small>virtual</small>', '#FFC225', '#373435', 130), oferta: S.burst('1.200<small>horas</small>', '#FFC225', '#373435', 140), funciona: S.burst('5<small>pasos</small>', '#F10E3B', '#fff', 130), preguntas: S.burst('¿?', '#FFC225', '#373435', 120), inscripcion: S.burst('¡Abiertas!', '#F10E3B', '#fff', 130), contacto: S.burst('Hola<small>¿qué tal?</small>', '#FFC225', '#373435', 120), gracias: S.burst('¡Listo!', '#FFC225', '#373435', 130), noexiste: S.burst('404', '#FFC225', '#373435', 130), blog: S.burst('Lee<small>y aplica</small>', '#FFC225', '#373435', 130) }[pag] || '';
   var TIPOS = [['Grabadas', '#F10E3B'], ['En vivo', '#FFC225'], ['Práctica', '#373435'], ['Evaluación', '#9b9591']];
   // barra apilada de horas: [grabadas, en vivo, práctica, evaluación]
   function barra(h, con) {

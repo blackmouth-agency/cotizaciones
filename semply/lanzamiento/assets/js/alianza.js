@@ -22,7 +22,7 @@
         '<h3>' + co.nombre + '</h3><p>' + co.d + '</p>' +
         '<div class="pgm-datos"><span><b>3</b>enfoques</span><span><b>10</b>unidades</span><span>Certificación CEL · aval FGU</span></div>' +
         '<div class="pgm-precio"><small>Valor del programa</small><b>' + S.pesos(co.valor) + '</b></div>' +
-        '<div class="pgm-acc"><a class="btn btn-y btn-s" href="' + raiz + 'oferta-academica.html#coaching" data-mira>Ver el programa ' + flecha + '</a><a class="btn btn-o btn-s js-wa" data-msg="Hola, quiero información sobre el Técnico Laboral en Coaching Ontológico de Semply y ADH Coaching." target="_blank" rel="noopener" data-mira>Pedir información</a></div>' +
+        '<div class="pgm-acc"><a class="btn btn-y btn-s" href="' + raiz + 'oferta-academica.html#coaching" data-mira>Ver el programa ' + flecha + '</a><a class="btn btn-o btn-s js-wa" data-msg="Hola, quiero información sobre el programa de Conocimientos Académicos en Coaching Ontológico de Semply y ADH Coaching." target="_blank" rel="noopener" data-mira>Pedir información</a></div>' +
       '</article>';
   });
 
@@ -60,22 +60,27 @@
     var silueta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c1.2-4.2 4.3-6.3 8-6.3s6.8 2.1 8 6.3"/></svg>';
     function pinta(k) {
       $$('button', tabs).forEach(function (b) { var on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      rej.classList.toggle('docentes-mkt', k === 'marketing');
       if (k === 'coaching') {
         rej.innerHTML = S.DOCENTES.coaching.map(function (d, i) {
           return '<article class="docente rv in" style="--d:' + (i * 0.04) + 's" data-mira><div class="docente-foto"><img src="' + raiz + 'assets/img/aliado/equipo-' + d[0] + '.jpg" alt="' + S.esc(d[1]) + '" loading="lazy"></div><div class="docente-c"><b>' + S.esc(d[1]) + '</b><span>' + S.esc(d[2]) + '</span><small>' + S.esc(d[3]) + '</small></div></article>';
         }).join('');
         nota.innerHTML = 'Equipo de entrenadores de <b>ADH Coaching</b> para el programa de Coaching Ontológico.';
       } else {
-        var lista = S.DOCENTES.marketing.length ? S.DOCENTES.marketing : [0, 1, 2, 3];
-        rej.innerHTML = lista.map(function (d, i) {
-          if (typeof d === 'number') return '<article class="docente pronto-d rv in" style="--d:' + (i * 0.04) + 's"><div class="docente-foto">' + silueta + '</div><div class="docente-c"><b>Muy pronto</b><span>Docente de Marketing Digital e IA</span><small>Presentamos al equipo docente antes del inicio de clases.</small></div></article>';
-          return '<article class="docente rv in" data-mira><div class="docente-foto"><img src="' + raiz + d[0] + '" alt="' + S.esc(d[1]) + '" loading="lazy"></div><div class="docente-c"><b>' + S.esc(d[1]) + '</b><span>' + S.esc(d[2]) + '</span><small>' + S.esc(d[3]) + '</small></div></article>';
+        // tarjeta que gira: al pasar el cursor (o al tocarla en el celular) aparece la descripción por detrás
+        rej.innerHTML = S.DOCENTES.marketing.map(function (d, i) {
+          return '<article class="docente gira rv in" style="--d:' + (i * 0.04) + 's" tabindex="0" aria-label="' + S.esc(d[1]) + ': ' + S.esc(d[2]) + '"><div class="gira-in">' +
+            '<div class="gira-cara"><div class="docente-foto"><img src="' + raiz + d[0] + '" alt="' + S.esc(d[1]) + '" loading="lazy"></div><div class="docente-c"><b>' + S.esc(d[1]) + '</b><span>' + S.esc(d[2]) + '</span><small class="gira-pista">' + (S.tactil ? 'Toca para conocerl' : 'Pasa el cursor para conocerl') + (d[1] === 'Karol Díaz' ? 'a' : 'o') + '</small></div></div>' +
+            '<div class="gira-dorso"><b>' + S.esc(d[1]) + '</b><span>' + S.esc(d[2]) + '</span><p>' + S.esc(d[3]) + '</p></div></div></article>';
         }).join('');
-        nota.innerHTML = 'Cada módulo tiene un docente experto en su tema. Aquí verás su experiencia y sus redes.';
+        nota.innerHTML = 'Docentes del Técnico Laboral en Marketing Digital e IA: cada uno enseña desde lo que hace todos los días.';
       }
     }
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pinta(b.dataset.k); });
-    pinta(location.hash === '#docentes-marketing' ? 'marketing' : 'coaching');
+    rej.addEventListener('click', function (e) { var c = e.target.closest('.gira'); if (c && S.tactil) c.classList.toggle('girada'); });
+    rej.addEventListener('keydown', function (e) { var c = e.target.closest('.gira'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.classList.toggle('girada'); } });
+    pinta(location.hash === '#docentes-coaching' ? 'coaching' : 'marketing');
+    if (/^#docentes-/.test(location.hash)) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 300);
   });
 
   /* días de preventa en cualquier texto */

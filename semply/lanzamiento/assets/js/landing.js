@@ -88,13 +88,6 @@
     function ocioso() { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(ya, { timeout: 4000 }); }
     if (document.readyState === 'complete') setTimeout(ocioso, 1500); else window.addEventListener('load', function () { setTimeout(ocioso, 1500); });
   }
-  (function () { var mv = $('model-viewer'); if (!mv) return; mv.addEventListener('load', function () { mv.parentNode.classList.add('cam-ok'); }); mv.addEventListener('error', function () { mv.style.visibility = 'hidden'; }); })();
-  cuandoCerca($('model-viewer'), '900px 0px', function () {
-    var sc = document.createElement('script'); sc.type = 'module'; sc.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(sc);
-  });
-  cuandoCerca($('.js-alianza3d'), '700px 0px', function () {
-    var sc = document.createElement('script'); sc.type = 'module'; sc.src = 'assets/js/alianza3d.js?v=6'; document.head.appendChild(sc);
-  });
   $('.js-clase').addEventListener('click', function () {
     var m = document.createElement('div'); m.className = 'modal';
     m.innerHTML = '<div class="modal-caja" role="dialog" aria-modal="true" aria-label="Clase de muestra"><button class="modal-x" aria-label="Cerrar">' + S.ico(S.I.x) + '</button><video controls autoplay playsinline poster="assets/media/leccion-poster.webp"><source src="assets/media/leccion-anatomia-prompt.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="assets/media/leccion-anatomia-prompt.vtt" default></video></div>';
@@ -107,7 +100,22 @@
     vid.addEventListener('timeupdate', function () { if (!vid.duration) return; var pc = vid.currentTime / vid.duration * 100; hitos.forEach(function (h) { if (pc >= h - 1 && !ya[h]) { ya[h] = true; S.medir('video_progreso', { video: 'clase de muestra', porcentaje: h }); } }); });
     $('.modal-x', m).focus();
   });
-  $('.js-burst-cam').innerHTML = S.burst('3D<small>gírala</small>', '#F10E3B', '#fff', 96);
+  /* ---------- modalidad: 100 horas de un módulo, cuadro por cuadro ---------- */
+  (function () {
+    var g = $('.js-cien'); if (!g) return;
+    var T = [['g', 15], ['v', 20], ['p', 50], ['e', 15]], html = '', n = 0;
+    T.forEach(function (t) { for (var k = 0; k < t[1]; k++) html += '<i class="c-' + t[0] + '" data-t="' + t[0] + '" style="--i:' + (n++) + '"></i>'; });
+    g.innerHTML = html;
+    var specs = $$('.cien-sec .spec[data-t]'), cien = $('.cien');
+    function marca(t) { cien.classList.toggle('marca', !!t); $$('i', g).forEach(function (c) { c.classList.toggle('on', c.dataset.t === t); }); specs.forEach(function (sp) { sp.classList.toggle('on', sp.dataset.t === t); }); }
+    specs.forEach(function (sp) {
+      sp.addEventListener('mouseenter', function () { marca(sp.dataset.t); }); sp.addEventListener('focus', function () { marca(sp.dataset.t); });
+      sp.addEventListener('click', function () { marca(sp.dataset.t); });
+    });
+    $('.cien-sec').addEventListener('mouseleave', function () { marca(null); });
+    g.addEventListener('click', function (e) { var c = e.target.closest('i'); if (c) marca(c.dataset.t); });
+    g.addEventListener('mouseover', function (e) { var c = e.target.closest('i'); if (c) marca(c.dataset.t); });
+  })();
 
   /* ---------- plataforma ---------- */
   (function () {
@@ -143,9 +151,11 @@
   /* ---------- tarjetas para rascar: seis módulos ---------- */
   (function () {
     var elegidos = ['Inteligencia Artificial Aplicada al Marketing', 'Creación de Contenidos Digitales', 'Publicidad Digital', 'SEO y Posicionamiento Web', 'Gestión de Redes Sociales', 'Comercio Electrónico'];
+    // fotos propias de esta sección (29-nov-2026), distintas a las del resto del sitio
+    var FOTO = { 'Inteligencia Artificial Aplicada al Marketing': 'ia', 'Creación de Contenidos Digitales': 'contenido', 'Publicidad Digital': 'publicidad', 'SEO y Posicionamiento Web': 'seo', 'Gestión de Redes Sociales': 'redes', 'Comercio Electrónico': 'ecommerce' };
     var C = elegidos.map(function (n) { return S.MODULOS.filter(function (m) { return m.n === n; })[0]; });
     var cont = $('.js-rascas'), hechas = 0;
-    cont.innerHTML = C.map(function (c, i) { return '<article class="rasca rv" style="--d:' + (i % 3 * 0.06) + 's"><div class="rasca-img"><img src="assets/img/cursos/' + c.img + '-sm.webp" alt="" loading="lazy"><canvas data-mira data-mira-t="Rasca" aria-label="Rasca o toca para descubrir el módulo"></canvas>' + S.burst('¡Ahí<small>está!</small>', '#F10E3B', '#fff', 84) + '</div><div class="rasca-c"><b>' + c.n + '</b><small>Módulo · 100 horas · Semestre ' + c.s + '</small></div></article>'; }).join('');
+    cont.innerHTML = C.map(function (c, i) { return '<article class="rasca rv" style="--d:' + (i % 3 * 0.06) + 's"><div class="rasca-img"><img src="assets/img/rasca/' + FOTO[c.n] + '.webp" alt="" loading="lazy" width="800" height="500"><canvas data-mira data-mira-t="Rasca" aria-label="Rasca o toca para descubrir el módulo"></canvas>' + S.burst('¡Ahí<small>está!</small>', '#F10E3B', '#fff', 84) + '</div><div class="rasca-c"><b>' + c.n + '</b><small>Módulo ' + c.num + ' · 100 horas · Semestre ' + c.s + '</small><a class="rasca-ir" href="' + c.plan + '" data-mira>Ver el módulo ' + S.ico(S.I.flecha, 'ico-f') + '</a></div></article>'; }).join('');
     var patron = new Image();
     patron.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><path d='M6 6h12v24h24v12H6z' fill='#F10E3B'/><path d='M90 6v36H78V18H54V6z' fill='#FFC225'/><path d='M6 90V54h12v24h24v12z' fill='#FFC225'/><path d='M90 90H54V78h24V54h12z' fill='#ffffff'/></svg>");
     $$('.rasca', cont).forEach(function (card) {
