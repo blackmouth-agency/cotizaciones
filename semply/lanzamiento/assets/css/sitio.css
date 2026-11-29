@@ -954,3 +954,5 @@ a.aliado:hover { transform: translateY(-4px); border-color: var(--adh); }
 .af-logos img, .af-logos i { flex: none; }
 @media (max-width: 620px) { .af-txt { display: none; } .af-logos { border: 0; padding-right: 0; } .alianza-foto figcaption { right: auto; } }
 .rasca-c small { display: block; } .rasca-ir { display: flex; width: fit-content; }
+.rasca.descubierta { cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s; }
+.rasca.descubierta:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(0,0,0,.35); }

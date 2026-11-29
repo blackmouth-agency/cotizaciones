@@ -159,6 +159,8 @@
     var patron = new Image();
     patron.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><path d='M6 6h12v24h24v12H6z' fill='#F10E3B'/><path d='M90 6v36H78V18H54V6z' fill='#FFC225'/><path d='M6 90V54h12v24h24v12z' fill='#FFC225'/><path d='M90 90H54V78h24V54h12z' fill='#ffffff'/></svg>");
     $$('.rasca', cont).forEach(function (card) {
+      // ya descubierta, toda la tarjeta lleva a su módulo
+      card.addEventListener('click', function (e) { if (!card.classList.contains('descubierta') || e.target.closest('a')) return; var ir = $('.rasca-ir', card); if (ir) location.href = ir.href; });
       var cv = $('canvas', card), ctx = cv.getContext('2d'), w, h, abajo = false, ult = null, cuenta = 0, lista = false;
       function prep() {
         var r = cv.getBoundingClientRect(); if (!r.width) return; w = cv.width = Math.round(r.width * 1.5); h = cv.height = Math.round(r.height * 1.5);
@@ -175,7 +177,7 @@
       function medir() {
         var d = ctx.getImageData(0, 0, w, h).data, vac = 0, tot = 0;
         for (var i = 3; i < d.length; i += 4 * 24) { tot++; if (d[i] < 40) vac++; }
-        if (!lista && vac / tot > 0.5) { lista = true; card.classList.add('descubierta'); hechas++; $('.js-desc').innerHTML = 'Descubiertos: <b>' + hechas + '</b> de 6'; if (hechas === 6) { S.confeti(); S.aviso('<b>¡Los descubriste todos!</b><small>Y faltan seis más en el programa.</small>', '★'); } }
+        if (!lista && vac / tot > 0.5) { lista = true; card.classList.add('descubierta'); card.setAttribute('data-mira', ''); card.setAttribute('data-mira-t', 'Ver módulo'); hechas++; $('.js-desc').innerHTML = 'Descubiertos: <b>' + hechas + '</b> de 6'; if (hechas === 6) { S.confeti(); S.aviso('<b>¡Los descubriste todos!</b><small>Y faltan seis más en el programa.</small>', '★'); } }
       }
       function descubrir() { if (lista) return; var k = 0; (function barre() { ctx.globalCompositeOperation = 'destination-out'; ctx.fillRect(0, 0, w * (k + 1) / 10, h); if (++k < 10) requestAnimationFrame(barre); else medir(); })(); }
       cv.addEventListener('click', function (e) { if (e.pointerType !== 'mouse' && (tactil || e.pointerType === 'touch' || e.pointerType === 'pen')) descubrir(); });
