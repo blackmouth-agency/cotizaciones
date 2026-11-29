@@ -39,7 +39,7 @@
       '<p class="recibo-ahorro js-r-ahorro"></p>' +
       '<p class="recibo-tip js-r-tip"></p>' +
       '<div class="recibo-cta"><a class="btn btn-y js-r-insc" href="inscripcion.html" data-mira>Separar mi cupo ' + S.ico(S.I.flecha, 'ico-f') + '</a><a class="btn btn-o btn-claro js-r-wa" target="_blank" rel="noopener" data-mira>' + S.ico(S.I.chat) + 'Enviar por WhatsApp</a></div>' +
-      '<p class="recibo-nota">Valores en pesos colombianos. Es una simulación de referencia: admisiones te confirma el valor final al matricularte. Los descuentos no se suman: se aplica el mayor.</p>' +
+      '<p class="recibo-nota">Valores en pesos colombianos. Es una simulación de referencia: admisiones te confirma el valor final al matricularte. Los descuentos no son acumulables: solamente se aplicará el de mayor porcentaje.</p>' +
     '</div></div>';
 
   var $ = function (s) { return S.$(s, caja); }, $$ = function (s) { return S.$$(s, caja); };

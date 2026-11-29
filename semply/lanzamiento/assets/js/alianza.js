@@ -40,7 +40,7 @@
         '<div class="precio rv" style="--d:.1s"><small>Por módulo</small><b>' + S.pesos(pre ? 150000 : 300000) + '</b><p>Desde, cada uno. Módulos 1–3: ' + S.pesos(300000) + ' · 4–6: ' + S.pesos(400000) + ' · 7–12: ' + S.pesos(350000) + '.</p></div>' +
         '<div class="precio rv" style="--d:.15s"><small>Matrícula</small><b>' + S.pesos(P.matricula) + '</b><p>Un solo pago al matricularte.</p></div>' +
       '</div>' +
-      '<p class="precios-adh rv"><img src="' + raiz + S.ADH.logo + '" alt="ADH Coaching" width="58" height="38"><span>¿Eres estudiante o exestudiante de <b>ADH Coaching</b>? Tienes <b>' + P.adh.pct + ' % de descuento</b>. Los descuentos no se suman: se aplica el mayor.</span></p>';
+      '<p class="precios-adh rv"><img src="' + raiz + S.ADH.logo + '" alt="ADH Coaching" width="58" height="38"><span>¿Eres estudiante o exestudiante de <b>ADH Coaching</b>? Tienes <b>' + P.adh.pct + ' % de descuento</b>. Los descuentos no son acumulables: solamente se aplicará el de mayor porcentaje.</span></p>';
   });
 
   /* empresas aliadas */

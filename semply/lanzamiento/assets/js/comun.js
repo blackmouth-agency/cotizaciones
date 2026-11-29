@@ -57,14 +57,14 @@
   S.MODULOS.forEach(function (m, i) { m.num = i + 1; m.plan = 'plan-de-estudios/#m' + (i + 1); m.det = true; });
   // equipo directivo: fotos y cargos enviados por el rector el 13 de octubre de 2026
   S.EQUIPO = [
-    { n: 'Sebastián Beltrán', c: 'Rector y Director Académico', img: 'assets/img/equipo-sebastian.webp?v=2', col: '#F10E3B' },
-    { n: 'Jhon Luque', c: 'Director de Admisiones y Ventas B2B y B2C', img: 'assets/img/equipo-jhon.webp?v=2', col: '#FFC225' },
-    { n: 'Karol Díaz', c: 'Directora de Contenido Orgánico y Estrategia Visual', img: 'assets/img/equipo-karol.webp?v=2', col: '#373435' },
+    { n: 'Sebastián Beltrán', c: 'Rector y Director Académico', img: 'assets/img/equipo-sebastian.webp?v=3', col: '#F10E3B' },
+    { n: 'Jhon Luque', c: 'Director de Admisiones y Ventas B2B y B2C', img: 'assets/img/equipo-jhon.webp?v=3', col: '#FFC225' },
+    { n: 'Karol Díaz', c: 'Directora de Contenido Orgánico y Estrategia Visual', img: 'assets/img/equipo-karol.webp?v=3', col: '#373435' },
     // Sebastián Ortiz, de BLACKMOUTH (la agencia aliada); agregado por pedido de David el 26-oct-2026
-    { n: 'Sebastián Ortiz', c: 'Director de Estrategia y Marketing · BLACKMOUTH', img: 'assets/img/equipo-ortiz.webp', col: '#FFFFFF', claro: true }
+    { n: 'Sebastián Ortiz', c: 'Director de Estrategia y Marketing · BLACKMOUTH', img: 'assets/img/equipo-ortiz.webp?v=3', col: '#FFFFFF', claro: true }
   ];
   /* ---------- alianza con ADH Coaching y segundo programa (brief del 25-nov-2026) ---------- */
-  S.ADH = { n: 'ADH Coaching', largo: 'Academia de Desarrollo Humano y Coaching Ontológico', azul: '#285B8B', marino: '#1F273C', celeste: '#31A3CA', logo: 'assets/img/aliados/adh.webp', logoBlanco: 'assets/img/aliado/adh-blanco.png' };
+  S.ADH = { n: 'ADH Coaching', largo: 'Academia de Desarrollo Humano y Coaching Ontológico', azul: '#373435', marino: '#242122', celeste: '#FFC225', logo: 'assets/img/aliado/adh-negro.png', logoBlanco: 'assets/img/aliado/adh-blanco.png' };
   S.PROGRAMAS = [
     { k: 'marketing', nombre: 'Técnico Laboral en Marketing Digital e Inteligencia Artificial', corto: 'Marketing Digital e IA', de: 'Semply',
       d: 'Aprende a vender por internet con criterio: estrategia, contenido, pauta, posicionamiento, comercio electrónico e inteligencia artificial aplicada, en doce módulos prácticos sobre un negocio real.',
@@ -84,7 +84,7 @@
   S.diasPreventa = function () { return Math.max(0, Math.ceil((Date.parse(S.PRECIOS.preventa.hasta) - Date.now()) / 864e5)); };
   S.pesos = function (n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
   S.ALIADOS = [
-    { n: 'ADH Coaching', img: 'assets/img/aliados/adh.webp', d: 'Alianza académica. Con ellos llega el programa de Coaching Ontológico.', url: 'plan-de-estudios/#aliado' },
+    { n: 'ADH Coaching', img: 'assets/img/aliado/adh-negro.png', d: 'Alianza académica. Con ellos llega el programa de Coaching Ontológico.', url: 'plan-de-estudios/#aliado' },
     { n: 'Florida Global University', img: 'assets/img/aliados/fgu.svg', d: 'Avala la certificación en Coaching Ontológico de ADH Coaching.' },
     { n: 'CEL Center of Education and Leadership', img: 'assets/img/aliados/cel.webp', d: 'Certifica el programa de Coaching Ontológico de ADH Coaching.' }
   ];
@@ -228,7 +228,7 @@
     ['programa', '¿Para quién es el programa?', 'Para quien termina el colegio y quiere un certificado de técnico laboral con salida laboral, para quien ya trabaja y quiere crecer o cambiar de área, y para quien tiene un negocio y quiere venderlo mejor en internet.'],
     ['inscripcion', '¿Cómo me inscribo?', 'Llena el formulario de inscripción o escríbenos al WhatsApp ' + S.CONTACTO.tel + '. El equipo de admisiones te contacta para contarte el paso a paso de la matrícula.', 'inicio'],
     ['inscripcion', '¿Cuánto cuesta y cómo se paga?', 'El Técnico Laboral en Marketing Digital e IA cuesta ' + S.pesos(S.PRECIOS.unico) + ' en pago único o ' + S.pesos(S.PRECIOS.semestre) + ' por semestre. También puedes pagar módulo por módulo: del 1 al 3, ' + S.pesos(300000) + ' cada uno; del 4 al 6, ' + S.pesos(400000) + '; y del 7 al 12, ' + S.pesos(350000) + '. La matrícula vale ' + S.pesos(S.PRECIOS.matricula) + '. Calcula tu caso en el <a class="enl" href="oferta-academica.html#inversion">simulador de costos</a>.', 'insc'],
-    ['inscripcion', '¿Hay descuentos?', 'Sí. En preventa, los primeros 30 inscritos tienen 50 % de descuento hasta el 15 de diciembre. Si eres estudiante o exestudiante de ADH Coaching tienes 20 % de descuento. Los descuentos no se suman: se aplica el mayor.', 'inicio'],
+    ['inscripcion', '¿Hay descuentos?', 'Sí. En preventa, los primeros 30 inscritos tienen 50 % de descuento hasta el 15 de diciembre. Si eres estudiante o exestudiante de ADH Coaching tienes 20 % de descuento. Los descuentos no son acumulables: solamente se aplicará el de mayor porcentaje.', 'inicio'],
     ['inscripcion', '¿Cuándo empiezan las clases?', 'Admisiones te confirma la fecha de inicio del próximo grupo.'],
     ['inscripcion', '¿Qué documentos necesito?', 'Admisiones te envía la lista de documentos para la matrícula cuando te contacte.'],
     ['modalidad', '¿Las clases son virtuales?', 'Sí. El programa es 100 % virtual: ves las clases grabadas a tu ritmo, te conectas a las sesiones en vivo con tu docente y entregas tus trabajos en la plataforma. Estudias desde donde estés.', 'inicio'],

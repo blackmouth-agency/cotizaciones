@@ -177,7 +177,7 @@
       function medir() {
         var d = ctx.getImageData(0, 0, w, h).data, vac = 0, tot = 0;
         for (var i = 3; i < d.length; i += 4 * 24) { tot++; if (d[i] < 40) vac++; }
-        if (!lista && vac / tot > 0.5) { lista = true; card.classList.add('descubierta'); card.setAttribute('data-mira', ''); card.setAttribute('data-mira-t', 'Ver módulo'); hechas++; $('.js-desc').innerHTML = 'Descubiertos: <b>' + hechas + '</b> de 6'; if (hechas === 6) { S.confeti(); S.aviso('<b>¡Los descubriste todos!</b><small>Y faltan seis más en el programa.</small>', '★'); } }
+        if (!lista && vac / tot > 0.3) { lista = true; descubrir(); card.classList.add('descubierta'); card.setAttribute('data-mira', ''); card.setAttribute('data-mira-t', 'Ver módulo'); hechas++; $('.js-desc').innerHTML = 'Descubiertos: <b>' + hechas + '</b> de 6'; if (hechas === 6) { S.confeti(); S.aviso('<b>¡Los descubriste todos!</b><small>Y faltan seis más en el programa.</small>', '★'); } }
       }
       function descubrir() { if (lista) return; var k = 0; (function barre() { ctx.globalCompositeOperation = 'destination-out'; ctx.fillRect(0, 0, w * (k + 1) / 10, h); if (++k < 10) requestAnimationFrame(barre); else medir(); })(); }
       cv.addEventListener('click', function (e) { if (e.pointerType !== 'mouse' && (tactil || e.pointerType === 'touch' || e.pointerType === 'pen')) descubrir(); });
