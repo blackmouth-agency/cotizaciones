@@ -36,6 +36,8 @@
   S.ENVIO = { webhook: '' };
   // medición: ID de Google Analytics 4 (G-XXXX) y del píxel de Meta. Vacíos = no se carga nada. Se activan solo si la persona acepta las cookies
   S.MEDICION = { ga4: '', pixel: '' };
+  // encabezado de las páginas internas: '3d' = figuras con las piezas en L (elegida por David el 29-nov); 'persona' = persona con palabra detrás
+  S.HERO = '3d';
   // los 12 módulos del programa (estructura curricular). El temario completo de cada uno vive en plan-de-estudios/ (datos en plan.js).
   S.MODULOS = [
     { n: 'Fundamentos de Marketing', s: 1, d: 'Mercado, cliente, propuesta de valor y las bases para decidir con criterio.', img: 'prog-seo' },
