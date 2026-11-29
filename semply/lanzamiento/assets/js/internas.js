@@ -10,13 +10,37 @@
     var FIG = { nosotros: 'corazon', oferta: 'dos', funciona: 'escalera', preguntas: 'pregunta', inscripcion: 'check', contacto: 'burbuja', gracias: 'check', legal: 'escudo', noexiste: 'suelto', blog: 'libro' };
     var fig = FIG[pag]; if (!fig) return;
     var raiz = document.body.dataset.raiz || '';
+    // opción B: palabra gigante detrás de una persona del equipo
+    var ESC = { nosotros: ['EQUIPO', 'grupo'], oferta: ['APRENDE', 'sebastian'], funciona: ['PASOS', 'joaquin'], preguntas: ['¿DUDAS?', 'diego'], inscripcion: ['CUPO', 'jhon'],
+      contacto: ['HOLA', 'karol'], blog: ['IDEAS', 'edeyson'], gracias: ['¡LISTO!', 'grupo'], legal: ['CLARO', ''], noexiste: ['404', ''] };
+    if (S.HERO !== '3d' && ESC[pag]) {
+      var e = ESC[pag], pz = function (cl, col) { return '<i class="esc-pz ' + cl + '"><svg viewBox="0 0 60 60"><path d="M4 4h18v34h34v18H4z" fill="' + col + '"/></svg></i>'; };
+      var rojo = hero.classList.contains('rojo');
+      var st = document.createElement('div'); st.className = 'p-hero-esc js-esc' + (e[1] ? '' : ' sin-persona') + (e[1] === 'grupo' ? ' es-grupo' : ''); st.setAttribute('aria-hidden', 'true');
+      st.innerHTML = '<div class="esc-palabra" data-w="' + e[0] + '"><span>' + e[0] + '</span></div>' +
+        (e[1] ? '<img class="esc-persona" src="' + raiz + 'assets/img/hero-persona/' + e[1] + '.webp" data-p="' + e[1] + '" alt="" width="1000" height="1100" fetchpriority="high">' : '') +
+        pz('z1', rojo ? '#FFC225' : '#F10E3B') + pz('z2', '#ffffff') + pz('z3', rojo ? '#373435' : '#FFC225') + pz('z4', rojo ? '#FFC225' : '#F10E3B');
+      hero.appendChild(st); hero.classList.add('con-esc');
+      var sello0 = $('.burst', hero); if (sello0) st.appendChild(sello0);
+      if (!S.reducir) {
+        var mx = 0, my = 0, tx = 0, ty = 0, sc = 0, corre = false;
+        function pinta() { mx += (tx - mx) * 0.08; my += (ty - my) * 0.08; st.style.setProperty('--mx', mx.toFixed(3)); st.style.setProperty('--my', my.toFixed(3)); st.style.setProperty('--sc', sc.toFixed(3));
+          if (Math.abs(tx - mx) + Math.abs(ty - my) > 0.002) requestAnimationFrame(pinta); else corre = false; }
+        function mover() { if (!corre) { corre = true; requestAnimationFrame(pinta); } }
+        if (!S.tactil) hero.addEventListener('pointermove', function (ev) { var r = hero.getBoundingClientRect(); tx = (ev.clientX - r.left) / r.width * 2 - 1; ty = (ev.clientY - r.top) / r.height * 2 - 1; mover(); });
+        hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; mover(); });
+        window.addEventListener('scroll', function () { var r = hero.getBoundingClientRect(); sc = Math.min(1, Math.max(0, -r.top / r.height)); st.style.setProperty('--sc', sc.toFixed(3)); }, { passive: true });
+      }
+    }
+    if (S.HERO !== '3d') { partirTitulo(); return; }
     var c = document.createElement('div'); c.className = 'p-hero-3d js-hero3d'; c.dataset.figura = fig; c.setAttribute('aria-hidden', 'true');
     c.innerHTML = '<img class="h3d-foto" src="' + raiz + 'assets/img/hero/' + fig + (hero.classList.contains('rojo') ? '-r' : '') + '.webp" alt="" width="900" height="900">';
     hero.appendChild(c); hero.classList.add('con-3d');
     var sello = $('.burst', hero); if (sello) c.appendChild(sello);   // el sello va en la esquina de la figura, no sobre el texto
-    // título: cada palabra entra por su lado
+    partirTitulo();
+    function partirTitulo() {
     var h1 = $('h1', hero), n = 0;
-    if (h1 && !S.reducir) {
+    if (h1 && !S.reducir && !h1.querySelector('.pw')) {
       (function partir(el) {
         Array.prototype.slice.call(el.childNodes).forEach(function (nd) {
           if (nd.nodeType === 3) {
@@ -31,6 +55,7 @@
         });
       })(h1);
       hero.classList.add('h1-entra');
+    }
     }
     // el 3D solo en pantallas grandes con puntero fino; en el celular queda la imagen fija
     if (S.movil || S.reducir || !window.WebGLRenderingContext) return;

@@ -997,3 +997,48 @@ a.reel:hover { box-shadow: 0 36px 70px -30px rgba(0,0,0,.6); }
 }
 @media (prefers-reduced-motion: reduce) { .p-hero .pw, .h3d-foto { animation: none !important; } }
 .p-hero-3d[data-figura="escalera"] .burst, .p-hero-3d[data-figura="check"] .burst { top: 6%; left: 4%; bottom: auto; }
+
+/* hero de las páginas internas, opción B: persona real delante de una palabra gigante (29-nov-2026) */
+.p-hero.con-esc { min-height: min(90vh, 800px); display: flex; align-items: center; padding-bottom: 0; }
+.p-hero.con-esc > .wrap { width: 100%; position: relative; z-index: 3; padding-bottom: clamp(56px, 8vw, 110px); }
+.p-hero.con-esc::before { opacity: .05; }
+.p-hero.con-esc h1, .p-hero.con-esc .lead { max-width: min(700px, 47vw); }
+.p-hero-esc { --mx: 0; --my: 0; --sc: 0; position: absolute; right: 0; bottom: 0; width: 56%; height: 100%; pointer-events: none; z-index: 1; }
+.esc-palabra { position: absolute; left: -4%; right: -6%; bottom: 20%; text-align: center; white-space: nowrap; font-family: var(--f-tit); font-weight: 700; font-size: clamp(6rem, 15.5vw, 16rem); line-height: .78; letter-spacing: -.045em; color: var(--rojo);
+  transform: translate(calc(var(--mx) * -26px - var(--sc) * 160px), calc(var(--my) * -14px)); }
+.p-hero.rojo .esc-palabra { color: var(--amarillo); }
+.esc-palabra span { display: inline-block; animation: escPalabra 1.2s cubic-bezier(.2, .9, .2, 1) both .1s; }
+.esc-palabra::before { content: attr(data-w); position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: -.06em; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.16); animation: escPalabra 1.2s cubic-bezier(.2, .9, .2, 1) both .25s; }
+.esc-persona { position: absolute; bottom: 0; left: 50%; height: 92%; width: auto; max-width: none; transform: translate(calc(-50% + var(--mx) * 12px), calc(var(--my) * 6px + var(--sc) * 60px)); filter: drop-shadow(0 30px 50px rgba(0,0,0,.45)); animation: escSube 1.1s cubic-bezier(.2, .9, .25, 1.05) both .35s; }
+.es-grupo .esc-persona { height: 80%; }
+.sin-persona .esc-palabra { bottom: 36%; font-size: clamp(7rem, 19vw, 19rem); }
+.esc-pz { position: absolute; width: clamp(40px, 5vw, 76px); filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); animation: escPz 1s cubic-bezier(.2, 1.3, .3, 1) both; }
+.esc-pz svg { width: 100%; height: auto; display: block; animation: flota 6s ease-in-out infinite alternate; }
+.esc-pz.z1 { left: 6%; top: 20%; transform: translate(calc(var(--mx) * 46px), calc(var(--my) * 30px)) rotate(-12deg); animation-delay: .5s; }
+.esc-pz.z2 { right: 10%; top: 14%; width: clamp(26px, 3vw, 46px); transform: translate(calc(var(--mx) * 60px), calc(var(--my) * 40px)) rotate(90deg); animation-delay: .6s; }
+.esc-pz.z3 { right: 4%; bottom: 30%; transform: translate(calc(var(--mx) * 36px), calc(var(--my) * 24px)) rotate(180deg); animation-delay: .7s; }
+.esc-pz.z4 { left: 14%; bottom: 12%; width: clamp(24px, 2.6vw, 40px); transform: translate(calc(var(--mx) * 70px), calc(var(--my) * 44px)) rotate(200deg); animation-delay: .8s; }
+.p-hero-esc .burst { left: 2%; right: auto; top: 46%; bottom: auto; z-index: 4; }
+@keyframes escPalabra { from { opacity: 0; transform: translateY(30%) scale(.92); filter: blur(10px); } }
+@keyframes escSube { from { opacity: 0; transform: translate(-50%, 18%); } }
+@keyframes escPz { from { opacity: 0; scale: .3; } }
+@media (max-width: 1100px) {
+  .p-hero.con-esc { min-height: 0; display: block; }
+  .p-hero.con-esc > .wrap { padding-bottom: 0; }
+  .p-hero.con-esc h1, .p-hero.con-esc .lead { max-width: none; }
+  .p-hero-esc { position: relative; width: 100%; height: clamp(320px, 62vw, 520px); margin-top: 8px; }
+  .esc-palabra { font-size: 24vw; bottom: 22%; }
+  .sin-persona .esc-palabra { bottom: 30%; }
+  .p-hero-esc .burst { top: 8%; left: 4%; }
+}
+@media (prefers-reduced-motion: reduce) { .esc-palabra span, .esc-palabra::before, .esc-persona, .esc-pz { animation: none !important; } }
+/* opción B, ajuste: la palabra arranca en el escenario y se sale por la derecha; el grupo cabe a lo ancho */
+.p-hero.con-esc { overflow: hidden; }
+.esc-palabra { left: 4%; right: auto; text-align: left; font-size: clamp(5.5rem, 12.5vw, 13rem); }
+.esc-palabra::before { text-align: left; }
+.es-grupo .esc-persona { height: auto; width: 98%; max-height: 84%; object-fit: contain; object-position: bottom; }
+.sin-persona .esc-palabra { left: 2%; font-size: clamp(6rem, 15vw, 15rem); }
+@media (max-width: 1100px) { .esc-palabra { font-size: 21vw; left: 2%; } .es-grupo .esc-persona { width: 100%; max-height: 88%; } }
+@media (min-width: 1101px) { .p-hero-esc { width: 50%; } .esc-palabra { left: 8%; } .p-hero.con-esc h1, .p-hero.con-esc .lead { max-width: min(680px, 44vw); } }
+.esc-persona[data-p="edeyson"], .esc-persona[data-p="diego"] { height: 80%; }
+@media (min-width: 1101px) { .sin-persona .esc-palabra { font-size: clamp(5rem, 10.5vw, 11rem); left: 14%; bottom: 26%; } }

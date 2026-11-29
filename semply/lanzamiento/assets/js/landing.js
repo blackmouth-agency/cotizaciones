@@ -73,8 +73,8 @@
   /* ---------- videos ---------- */
   (function () {
     var marco = $('.marco'), v = marco && $('video', marco), bt = marco && $('.js-play', marco); if (!v || !bt) return;
-    bt.addEventListener('click', function () { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); marco.classList.add('reproduce'); S.medir('video_play', { video: 'set de grabación' }); });
-    v.addEventListener('click', function () { if (v.paused) bt.click(); else { v.pause(); marco.classList.remove('reproduce'); } });
+    bt.addEventListener('click', function () { v.preload = 'auto'; v.muted = false; v.controls = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); marco.classList.add('reproduce'); S.medir('video_play', { video: 'presentación de Semply' }); });
+    v.addEventListener('ended', function () { marco.classList.remove('reproduce'); v.controls = false; v.load(); });
     new IntersectionObserver(function (es) { if (!es[0].isIntersecting && !v.paused) { v.pause(); marco.classList.remove('reproduce'); } }, { threshold: 0 }).observe(v);
   })();
 
