@@ -3,6 +3,47 @@
   var S = window.SMP, $ = S.$, $$ = S.$$, pag = S.pagina(), C = S.CONTACTO;
   var hero = $('.p-hero');
   S.iniciarComun(function () { return hero ? hero.offsetHeight - 90 : 40; });
+
+  /* ---------- hero: figura 3D con las piezas en L y título que entra palabra por palabra (29-nov-2026) ---------- */
+  (function () {
+    if (!hero || hero.classList.contains('post-hero')) return;
+    var FIG = { nosotros: 'corazon', oferta: 'dos', funciona: 'escalera', preguntas: 'pregunta', inscripcion: 'check', contacto: 'burbuja', gracias: 'check', legal: 'escudo', noexiste: 'suelto', blog: 'libro' };
+    var fig = FIG[pag]; if (!fig) return;
+    var raiz = document.body.dataset.raiz || '';
+    var c = document.createElement('div'); c.className = 'p-hero-3d js-hero3d'; c.dataset.figura = fig; c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<img class="h3d-foto" src="' + raiz + 'assets/img/hero/' + fig + (hero.classList.contains('rojo') ? '-r' : '') + '.webp" alt="" width="900" height="900">';
+    hero.appendChild(c); hero.classList.add('con-3d');
+    var sello = $('.burst', hero); if (sello) c.appendChild(sello);   // el sello va en la esquina de la figura, no sobre el texto
+    // título: cada palabra entra por su lado
+    var h1 = $('h1', hero), n = 0;
+    if (h1 && !S.reducir) {
+      (function partir(el) {
+        Array.prototype.slice.call(el.childNodes).forEach(function (nd) {
+          if (nd.nodeType === 3) {
+            var f = document.createDocumentFragment();
+            nd.textContent.split(/(\s+)/).forEach(function (w) {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; }
+              var sp = document.createElement('span'); sp.className = 'pw'; sp.style.setProperty('--i', n++); sp.textContent = w; f.appendChild(sp);
+            });
+            el.replaceChild(f, nd);
+          } else if (nd.nodeType === 1) partir(nd);
+        });
+      })(h1);
+      hero.classList.add('h1-entra');
+    }
+    // el 3D solo en pantallas grandes con puntero fino; en el celular queda la imagen fija
+    if (S.movil || S.reducir || !window.WebGLRenderingContext) return;
+    function cargar() {
+      if (!document.querySelector('script[type=importmap]')) {
+        var im = document.createElement('script'); im.type = 'importmap';
+        im.textContent = JSON.stringify({ imports: { three: 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', 'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/' } });
+        document.head.appendChild(im);
+      }
+      var sc = document.createElement('script'); sc.type = 'module'; sc.src = raiz + 'assets/js/hero3d.js?v=1'; document.head.appendChild(sc);
+    }
+    if (document.readyState === 'complete') setTimeout(cargar, 200); else window.addEventListener('load', function () { setTimeout(cargar, 200); });
+  })();
   var b = $('.js-burst-p');
   if (b) b.outerHTML = { nosotros: S.burst('100%<small>virtual</small>', '#FFC225', '#373435', 130), oferta: S.burst('1.200<small>horas</small>', '#FFC225', '#373435', 140), funciona: S.burst('5<small>pasos</small>', '#F10E3B', '#fff', 130), preguntas: S.burst('¿?', '#FFC225', '#373435', 120), inscripcion: S.burst('¡Abiertas!', '#F10E3B', '#fff', 130), contacto: S.burst('Hola<small>¿qué tal?</small>', '#FFC225', '#373435', 120), gracias: S.burst('¡Listo!', '#FFC225', '#373435', 130), noexiste: S.burst('404', '#FFC225', '#373435', 130), blog: S.burst('Lee<small>y aplica</small>', '#FFC225', '#373435', 130) }[pag] || '';
   var TIPOS = [['Grabadas', '#F10E3B'], ['En vivo', '#FFC225'], ['Práctica', '#373435'], ['Evaluación', '#9b9591']];
