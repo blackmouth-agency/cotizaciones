@@ -1117,4 +1117,3 @@ a.reel:hover { box-shadow: 0 36px 70px -30px rgba(0,0,0,.6); }
 /* pie: vigilado por la Secretaría de Educación (29-nov-2026) */
 .pie-vigilado { display: flex; align-items: center; gap: 12px; margin-top: 16px; color: rgba(255,255,255,.6); font-size: 13px; }
 .pie-vigilado img { height: 58px; width: auto; }
-.pie-vigilado img { background: #fff; border-radius: 10px; padding: 6px 10px; box-sizing: content-box; }

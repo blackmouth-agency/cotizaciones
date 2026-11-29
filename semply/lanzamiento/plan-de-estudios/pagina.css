@@ -551,4 +551,3 @@ svg polygon{transform-box:fill-box}
 .foot-in>div.foot-marca{grid-area:logo;border:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px}
 .foot-vig{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;color:#BDB6B4}
 .foot-vig img{height:48px;width:auto}
-.foot-vig img{background:#fff;border-radius:9px;padding:5px 9px;box-sizing:content-box}
