@@ -496,3 +496,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .bita-cab .t-l { font-size: clamp(1.9rem, 3.6vw, 3.2rem); }
 @media (max-height: 760px) and (min-width: 721px) { .bita-cab .lead { display: none; } .hito-c p { display: none; } }
 .bita-pista { align-items: flex-start; flex: none; } .hito { align-self: flex-start; }
+
+/* ajustes EBS 30-nov-2026: en celular el encabezado 3D se recorre más rápido */
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) { .escena { height: 190vh; } }

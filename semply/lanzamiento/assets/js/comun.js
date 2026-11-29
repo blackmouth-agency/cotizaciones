@@ -142,7 +142,8 @@
   };
   S.textoLegal = function () {
     var P = S.PROGRAMA, L = S.LEGAL, C = S.CONTACTO;
-    return '© 2026 ' + L.razon + (L.nit ? ', NIT ' + L.nit : '') + '. Institución de Educación para el Trabajo y el Desarrollo Humano con licencia de funcionamiento otorgada por la Secretaría de Educación de Yumbo, ' + P.licencia + '. Programa «' + P.nombre + '», registrado por la Secretaría de Educación de Yumbo, ' + P.registro + ', vigente hasta el ' + P.vigencia + '. Metodología: ' + P.metodologiaRes + '. Duración: 1.200 horas (2 semestres). Otorga <b>Certificado de Aptitud Ocupacional de Técnico Laboral por Competencias</b>. <b>No conduce a título profesional.</b> Programa «' + S.COACHING.nombre + '», en alianza académica con ADH Coaching, registrado por la Secretaría de Educación de Yumbo, ' + S.COACHING.registro + ', vigente hasta el ' + S.COACHING.vigencia + '. Metodología: ' + P.metodologiaRes + '. Duración: ' + S.COACHING.horas + ' horas. Otorga certificado de ' + S.COACHING.cert + '. Inspección y vigilancia: ' + L.vigila + '. Sede: ' + C.dir + ', ' + C.ciudad + ' · ' + C.tel + ' · ' + C.correo + '.';
+    var t = '© 2026 ' + L.razon + (L.nit ? ', NIT ' + L.nit : '') + '. Institución de Educación para el Trabajo y el Desarrollo Humano con licencia de funcionamiento otorgada por la Secretaría de Educación de Yumbo, ' + P.licencia + '.¶Programa «' + P.nombre + '», registrado por la Secretaría de Educación de Yumbo, ' + P.registro + ', vigente hasta el ' + P.vigencia + '. Metodología: ' + P.metodologiaRes + '. Duración: 1.200 horas (2 semestres). Otorga <b>Certificado de Aptitud Ocupacional de Técnico Laboral por Competencias</b>. <b>No conduce a título profesional.</b>¶Programa «' + S.COACHING.nombre + '», en alianza académica con ADH Coaching, registrado por la Secretaría de Educación de Yumbo, ' + S.COACHING.registro + ', vigente hasta el ' + S.COACHING.vigencia + '. Metodología: ' + P.metodologiaRes + '. Duración: ' + S.COACHING.horas + ' horas. Otorga certificado de ' + S.COACHING.cert + '.¶Inspección y vigilancia: ' + L.vigila + '. Sede: ' + C.dir + ', ' + C.ciudad + ' · ' + C.tel + ' · ' + C.correo + '.';
+    return t.split('¶').map(function (x) { return '<span class="ley-p">' + x + '</span>'; }).join('');
   };
 
   /* ---------- enlaces de WhatsApp ---------- */
@@ -414,5 +415,23 @@
     document.body.appendChild(a);
   };
 
-  S.iniciarComun = function (umbral) { S.origen(); S.cabecera(umbral == null ? 40 : umbral); S.pie(); S.whatsapp(); S.waFlotante(); S.mira(); S.revelar(); S.decorar(); S.limpiarEnlaces(); S.avisoCookies(); };
+  /* ---------- volver arriba (30-nov-2026) ---------- */
+  S.arriba = function () {
+    if (S.$('.arriba')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'arriba'; b.setAttribute('aria-label', 'Volver arriba');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+    b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: S.reducir ? 'auto' : 'smooth' }); });
+    document.body.appendChild(b);
+    var hero = S.$('.js-escena'), pend = false;
+    function ver() {
+      pend = false; var y = window.scrollY || 0;
+      b.classList.toggle('on', y > window.innerHeight * 3);
+      // en el inicio, el botón de WhatsApp aparece al empezar a bajar para no tapar la franja de ADH del encabezado
+      if (hero) document.body.classList.toggle('wa-espera', y < window.innerHeight * 0.4);
+    }
+    window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(ver); } }, { passive: true });
+    ver();
+  };
+
+  S.iniciarComun = function (umbral) { S.origen(); S.cabecera(umbral == null ? 40 : umbral); S.pie(); S.whatsapp(); S.waFlotante(); S.arriba(); S.mira(); S.revelar(); S.decorar(); S.limpiarEnlaces(); S.avisoCookies(); };
 })();

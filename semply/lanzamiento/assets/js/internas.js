@@ -141,6 +141,16 @@
         '<div class="modp-c"><small>Módulo ' + String(m.num).padStart(2, '0') + ' · Semestre ' + m.s + ' · 100 h</small><h3>' + m.n + '</h3><p>' + m.d + '</p>' +
         '<div class="modp-acc"><a class="btn btn-s" href="' + m.plan + '" data-mira>Ver temario ' + S.ico(S.I.flecha, 'ico-f') + '</a><button class="btn btn-s btn-o js-ver-plan" data-k="' + m.num + '" data-mira>Resumen</button></div></div></article>';
     }).join('');
+    var so = $('.js-semestres-o');
+    if (so) {
+      so.innerHTML = [1, 2].map(function (s) {
+        return '<div class="semestre"><h3><span>Semestre ' + s + '</span><small>600 horas</small></h3><ol>' + S.MODULOS.filter(function (m) { return m.s === s; }).map(function (m, i) {
+          return '<li class="mod con" style="--i:' + i + '" data-mira role="link" tabindex="0" data-href="' + m.plan + '"><b>' + String(m.num).padStart(2, '0') + '</b><span>' + m.n + '<small>' + m.d + '</small></span><em>Ver temario</em></li>';
+        }).join('') + '</ol></div>';
+      }).join('');
+      so.addEventListener('click', function (e) { var li = e.target.closest('[data-href]'); if (li) location.href = li.dataset.href; });
+      so.addEventListener('keydown', function (e) { var li = e.target.closest('[data-href]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.href = li.dataset.href; } });
+    }
     $$('.js-filtro button').forEach(function (bt) {
       bt.addEventListener('click', function () {
         $$('.js-filtro button').forEach(function (x) { x.classList.toggle('on', x === bt); });

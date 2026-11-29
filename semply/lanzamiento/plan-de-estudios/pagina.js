@@ -195,7 +195,7 @@
   $('#legal').innerHTML = S.textoLegal ? S.textoLegal() : '© 2026 Semply SAS · ' + (P.nombre || '') + ' · ' + (P.registro || '');
   if (S.LEGAL && $('#r-aclara')) $('#r-aclara').innerHTML = S.LEGAL.aclaracion;
   if (P.vigencia) $('#r-registro').textContent += ' Vigente hasta el ' + P.vigencia + '.';
-  if (S.origen) { S.origen(); S.waFlotante(); S.avisoCookies(); }
+  if (S.origen) { S.origen(); S.waFlotante(); if (S.arriba) S.arriba(); S.avisoCookies(); }
   if (S.whatsapp) S.whatsapp();
 
   /* ---------- aparición, contadores y pesos ---------- */
