@@ -56,7 +56,7 @@
   // equipo directivo: fotos y cargos enviados por el rector el 13 de octubre de 2026
   S.EQUIPO = [
     { n: 'Sebastián Beltrán', c: 'Rector y Director Académico', img: 'assets/img/equipo-sebastian.webp?v=2', col: '#F10E3B' },
-    { n: 'Jhon Luque', c: 'Director de Admisiones y Ventas B2B y B2C', img: 'assets/img/equipo-jhon.webp', col: '#FFC225' },
+    { n: 'Jhon Luque', c: 'Director de Admisiones y Ventas B2B y B2C', img: 'assets/img/equipo-jhon.webp?v=2', col: '#FFC225' },
     { n: 'Karol Díaz', c: 'Directora de Contenido Orgánico y Estrategia Visual', img: 'assets/img/equipo-karol.webp?v=2', col: '#373435' },
     // Sebastián Ortiz, de BLACKMOUTH (la agencia aliada); agregado por pedido de David el 26-oct-2026
     { n: 'Sebastián Ortiz', c: 'Director de Estrategia y Marketing · BLACKMOUTH', img: 'assets/img/equipo-ortiz.webp', col: '#FFFFFF', claro: true }
