@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/landing.css?v=7">
-<link rel="stylesheet" href="assets/css/sitio.css?v=29">
+<link rel="stylesheet" href="assets/css/sitio.css?v=32">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -81,10 +81,24 @@
         </ul>
         <div class="hero-cta"><a class="btn btn-adh" href="oferta-academica.html#coaching" data-mira>Conoce el programa de coaching <svg class="ico ico-f" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-o btn-claro" href="oferta-academica.html" data-mira>Ver la oferta académica</a></div>
       </div>
-      <figure class="alianza-foto rv" style="--d:.1s">
-        <img src="assets/img/alianza-equipo.webp" srcset="assets/img/alianza-equipo-sm.webp 900w, assets/img/alianza-equipo.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Equipo de Semply junto a ADH Coaching" loading="lazy" width="1600" height="978">
-        <figcaption><span class="af-logos"><img src="assets/img/logo-color.png" alt="Semply" width="96" height="25"><i>+</i><img src="assets/img/aliados/adh.webp" alt="ADH Coaching" width="56" height="36"></span><span class="af-txt">Semply y ADH Coaching, juntos.</span></figcaption>
-      </figure>
+      <div class="duo rv js-duo" style="--d:.1s" aria-label="Semply y ADH Coaching: dos programas">
+        <a class="duo-t duo-s" href="oferta-academica.html#marketing" data-mira>
+          <img class="duo-logo" src="assets/img/logo-blanco.png" alt="Semply" width="150" height="38">
+          <small>Técnico Laboral</small>
+          <b>Marketing Digital e Inteligencia Artificial</b>
+          <span class="duo-dato"><em>1.200</em> horas · 12 módulos</span>
+          <i class="duo-pz" aria-hidden="true"></i>
+        </a>
+        <span class="duo-mas" aria-hidden="true">+</span>
+        <a class="duo-t duo-a" href="oferta-academica.html#coaching" data-mira>
+          <img class="duo-logo" src="assets/img/aliado/adh-blanco.png" alt="ADH Coaching" width="92" height="60">
+          <small>Conocimientos Académicos en</small>
+          <b>Coaching Ontológico</b>
+          <span class="duo-dato"><em>600</em> horas · con ADH Coaching</span>
+          <i class="duo-pz" aria-hidden="true"></i>
+        </a>
+        <div class="duo-sellos"><span>Certifica</span><img src="assets/img/aliados/cel.webp" alt="CEL Center of Education and Leadership" loading="lazy"><span>Avala</span><img src="assets/img/aliados/fgu.svg" alt="Florida Global University" loading="lazy"></div>
+      </div>
     </div>
   </div>
 </section>
