@@ -42,7 +42,7 @@ const geo = geometriaL();
 const mat = (hex, rough) => new THREE.MeshPhysicalMaterial({ color: new THREE.Color(hex), roughness: rough, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.2, envMapIntensity: 0.55 });
 const MATS = [mat('#F10E3B', 0.32), mat('#FFC225', 0.34), mat('#4a4647', 0.4), mat('#f4efe8', 0.36)];
 // alianza con ADH Coaching (25-nov-2026): algunas piezas llevan el azul de ADH
-const MAT_ADH = mat('#373435', 0.3);
+const MAT_ADH = mat('#285B8B', 0.3);
 
 /* rejilla del patrón */
 const COLS = movil ? 3 : 8, FILAS = movil ? 7 : 4, CELDA = 3.35;
