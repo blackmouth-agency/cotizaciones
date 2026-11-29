@@ -231,7 +231,8 @@
 
   /* ---------- redes: los videos se mueven al pasar ---------- */
   $$('video[data-hover]').forEach(function (v) {
-    if (tactil) { autoplay(v); return; }
+    // en el celular suenan (sin audio) cuando aparecen en pantalla; en computador, al pasar el cursor
+    if (tactil) { new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.5 }).observe(v); return; }
     var r = v.closest('.reel'); r.addEventListener('mouseenter', function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); }); r.addEventListener('mouseleave', function () { v.pause(); });
   });
 
