@@ -1161,5 +1161,7 @@ a.reel:hover { box-shadow: 0 36px 70px -30px rgba(0,0,0,.6); }
 .migas a { padding: 10px 2px; margin: -10px -2px; }
 
 /* contacto de Preguntas centrado (29-nov-2026): 3 datos, columnas a su medida */
-.contactos-4 { grid-template-columns: repeat(3, auto); justify-content: center; column-gap: clamp(28px, 6vw, 96px); }
-@media (max-width: 900px) { .contactos-4 { grid-template-columns: auto; row-gap: 12px; } }
+.contactos-4 { grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; gap: clamp(16px, 4vw, 56px); }
+.contactos-4 .contacto-it { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 12px; }
+.contactos-4 .contacto-it:hover { transform: translateY(-4px); }
+@media (max-width: 720px) { .contactos-4 { grid-template-columns: auto; gap: 12px; } .contactos-4 .contacto-it { grid-template-columns: 52px 1fr; justify-items: start; text-align: left; gap: 14px; } }
