@@ -121,13 +121,17 @@
     function f() { var lim = typeof umbral === 'function' ? umbral() : umbral; hdr.classList.toggle('claro-h', window.scrollY > lim); }
     window.addEventListener('scroll', f, { passive: true }); f();
     var bt = S.$('.js-menu');
+    if (bt) bt.setAttribute('aria-expanded', 'false');
     if (bt) bt.addEventListener('click', function () {
       var c = document.createElement('div'); c.className = 'cajon';
       var enlaces = S.$$('.hdr-nav a').map(function (a) { return '<a href="' + a.getAttribute('href') + '"' + (a.hasAttribute('aria-current') ? ' aria-current="page"' : '') + '>' + a.textContent + S.ico(S.I.flecha) + '</a>'; }).join('');
       c.innerHTML = '<div class="cajon-fondo"></div><nav class="cajon-panel" aria-label="Menú"><div class="cajon-cab"><img src="assets/img/logo-color.png" alt="Semply"><button class="js-cerrar" aria-label="Cerrar">' + S.ico(S.I.x) + '</button></div>' + enlaces + '<a href="contacto.html">Contacto' + S.ico(S.I.flecha) + '</a><a class="btn" href="inscripcion.html">Inscríbete</a><a class="btn btn-o" href="' + S.waLink() + '" target="_blank" rel="noopener">WhatsApp ' + S.CONTACTO.tel + '</a></nav>';
-      document.body.appendChild(c); document.body.style.overflow = 'hidden';
-      requestAnimationFrame(function () { c.classList.add('on'); });
-      c.addEventListener('click', function (e) { if (e.target.classList.contains('cajon-fondo') || e.target.closest('.js-cerrar')) { c.remove(); document.body.style.overflow = ''; } });
+      document.body.appendChild(c); document.body.style.overflow = 'hidden'; bt.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(function () { c.classList.add('on'); var x = c.querySelector('.js-cerrar'); if (x) x.focus(); });
+      function cerrar() { c.remove(); document.body.style.overflow = ''; bt.setAttribute('aria-expanded', 'false'); document.removeEventListener('keydown', tecla); bt.focus(); }
+      function tecla(e) { if (e.key === 'Escape') cerrar(); }
+      document.addEventListener('keydown', tecla);
+      c.addEventListener('click', function (e) { if (e.target.classList.contains('cajon-fondo') || e.target.closest('.js-cerrar')) cerrar(); });
     });
   };
 
@@ -135,7 +139,7 @@
   S.pie = function () {
     var p = S.$('.js-pie'); if (!p) return;
     var C = S.CONTACTO;
-    p.innerHTML = '<div class="wrap pie-grid"><div class="pie-marca"><img src="assets/img/logo-blanco-rojo.png" alt="Semply" width="130" height="34"><p>Institución de Educación para el Trabajo y el Desarrollo Humano. Marketing digital e inteligencia artificial, sin complicarlo.</p><a class="pie-alianza" href="oferta-academica.html#coaching"><small>En alianza académica con</small><img src="' + S.ADH.logoBlanco + '" alt="ADH Coaching" width="92" height="60" loading="lazy"></a><div class="pie-vigilado"><small>Vigilado por</small><img src="assets/img/aliado/sed-yumbo-blanco.png" alt="Secretaría de Educación de Yumbo" width="137" height="58" loading="lazy"></div></div>' +
+    p.innerHTML = '<div class="wrap pie-grid"><div class="pie-marca"><img src="assets/img/logo-blanco-rojo.png" alt="Semply" width="130" height="34"><p>Institución de Educación para el Trabajo y el Desarrollo Humano. Marketing digital e inteligencia artificial, sin complicarlo.</p><a class="pie-alianza" href="oferta-academica.html#coaching"><small>En alianza académica con</small><img src="' + S.ADH.logoBlanco + '" alt="ADH Coaching" width="92" height="60" loading="lazy"></a><div class="pie-vigilado"><small>Vigilado por</small><img src="assets/img/aliado/sed-yumbo-blanco.webp" alt="Secretaría de Educación de Yumbo" width="137" height="58" loading="lazy"></div></div>' +
       '<div><h4>Semply</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="oferta-academica.html">Oferta académica</a></li><li><a href="oferta-academica.html#inversion">Precios y simulador</a></li><li><a href="plan-de-estudios/">Plan de estudios</a></li><li><a href="como-funciona.html">Cómo funciona</a></li><li><a href="preguntas.html">Preguntas frecuentes</a></li><li><a href="blog.html">Blog</a></li><li><a href="inscripcion.html">Inscríbete</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>' +
       '<div><h4>Contacto</h4><ul><li><a href="tel:+57' + C.tel.replace(/ /g, '') + '">' + S.ico(S.I.tel) + C.tel + '</a></li><li><a href="mailto:' + C.correo + '">' + S.ico(S.I.correo) + C.correo + '</a></li><li><a href="' + S.waLink() + '" target="_blank" rel="noopener">' + S.ico(S.I.chat) + 'Escríbenos por WhatsApp</a></li><li><a href="' + C.instagram + '" target="_blank" rel="noopener">' + S.ico('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>') + '@semplyedu en Instagram</a></li></ul></div></div>' +
       '<div class="wrap pie-legal"><p class="pie-ley">' + S.textoLegal() + '</p><nav class="pie-pol" aria-label="Políticas"><a href="legal.html#datos">Política de datos</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terminos">Términos</a><a href="legal.html#pqrs">PQRS</a><button type="button" class="js-cookies-cfg">Configurar cookies</button></nav><span>Sitio en construcción · por BLACKMOUTH</span></div>';
@@ -211,6 +215,7 @@
     S.$$('[required]', f).forEach(function (i) {
       var bien = i.type === 'checkbox' ? i.checked : i.type === 'email' ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value) : i.type === 'tel' ? i.value.replace(/\D/g, '').length >= 10 : i.value.trim().length > 0;
       var fl = i.closest('.fld'); if (fl) fl.classList.toggle('mal', !bien);
+      if (bien) i.removeAttribute('aria-invalid'); else i.setAttribute('aria-invalid', 'true');
       if (i.type === 'checkbox') i.closest('.check').classList.toggle('mal', !bien);
       if (!bien && ok) { i.focus(); ok = false; }
     });

@@ -87,7 +87,7 @@
     $('.js-r-total2').textContent = S.pesos(r.total);
     // ahorro frente a pagar los mismos módulos uno por uno
     var ref = r.porModulos, ahorro = ref + r.mat - r.total;
-    $('.js-r-ahorro').innerHTML = r.base && ahorro > 0 ? 'Ahorras <b>' + S.pesos(ahorro) + '</b> frente a pagar ' + (r.sel.length === 12 ? 'los 12 módulos' : 'estos módulos') + ' uno por uno.' : '';
+    $('.js-r-ahorro').innerHTML = !(r.base && ahorro > 0) ? '' : st.modo === 'modulos' ? 'Ahorras <b>' + S.pesos(ahorro) + '</b> con el descuento de ' + (r.tipo === 'Preventa' ? 'preventa' : r.tipo) + ' (' + r.pct + ' %).' : 'Ahorras <b>' + S.pesos(ahorro) + '</b> frente a pagar ' + (r.sel.length === 12 ? 'los 12 módulos' : 'estos módulos') + ' uno por uno.';
     var tip = '';
     if (st.modo === 'semestre' && r.nSem === 2) tip = 'Pagando el programa completo en un solo pago te sale ' + S.pesos(P.semestre * 2 - P.unico) + ' más barato.';
     else if (st.modo === 'modulos' && r.base >= P.semestre && r.sel.length < 12) tip = 'Con ' + r.sel.length + ' módulos ya pagas más que un semestre completo (' + S.pesos(P.semestre) + ', seis módulos).';

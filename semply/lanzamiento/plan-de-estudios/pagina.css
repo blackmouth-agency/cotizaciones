@@ -562,3 +562,6 @@ svg polygon{transform-box:fill-box}
 .wa-espera .wa-flota { opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; }
 .ley-p { display: block; }
 .ley-p + .ley-p { margin-top: 8px; }
+/* auditoría 30-nov-2026: enlaces del pie más fáciles de tocar y texto del sello legible */
+.foot nav a{padding:6px 0}
+.foot-vig small{font-size:12px}
