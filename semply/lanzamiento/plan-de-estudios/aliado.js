@@ -87,14 +87,14 @@
     ingreso: ['Edad mínima: 18 años', 'Bachillerato completo', 'Ficha de inscripción y firma del reglamento interno', 'Ficha médica', 'Entrevista de admisión'],
     certificar: ['80 % de asistencia a los encuentros presenciales', 'Promedio de evaluaciones aprobadas', 'Guías de estudio y tareas complementarias', 'Sesiones de coaching', 'Cuotas al día'],
     equipo: [
-      ['ruben', 'Rubén Carrano', 'Director y CEO', ['Senior Coach Ontológico Profesional · FICOP #2850', 'Health coach', 'Máster en neurociencias', 'Empresario', 'Conferencista']],
-      ['yuveli', 'Yuveli Jiménez', 'Directora de admisiones', ['Coach Ontológico Profesional', 'Técnica en mercadeo y ventas', 'Formación en tanatología', 'Bootcamp de inteligencia artificial', 'Formación en atención al cliente', 'Formación en marketing y publicidad']],
-      ['lucy', 'Lucy Correa', 'Entrenadora de sede', ['Coach Ontológico Profesional · FICOP #8694', 'Terapeuta holística', 'Mastering Coaching Skills', 'Coach ejecutiva y organizacional', 'Gestión de empresas y mercadeo', 'Biodescodificación y constelaciones familiares', 'Empresaria']],
-      ['alejandro', 'Alejandro López', 'Entrenador de sede', ['Coach Ontológico Profesional · FICOP #8710', 'Psicólogo', 'Diplomado en formación especializada en talento humano', 'Diplomado en estrategias operativas para el logro de resultados']],
-      ['marysel', 'Marysel Arango', 'Entrenadora de sede', ['Coach Ontológico Profesional', 'Ingeniera industrial', 'Consultora organizacional', 'Coach espiritual', 'Terapeuta holística']],
-      ['janneth', 'Janneth Patiño', 'Entrenadora de sede', ['Coach Ontológico Profesional', 'Profesional en mercadeo y publicidad', 'Diplomado en coaching gerencial', 'Diplomado en coaching empresarial']],
-      ['william', 'William Sánchez', 'Entrenador de sede', ['Coach Ontológico Profesional', 'Tecnólogo en control de calidad de alimentos', 'Técnico en cooperativismo y economía solidaria', 'Empresario', 'Conferencista']],
-      ['sonia', 'Sonia García', 'Entrenadora de sede', ['Coach Ontológico Profesional', 'Profesional en administración de empresas', 'Especialización en gerencia educativa', 'Diplomado en PNL', 'Diplomado en alta gerencia', 'Diplomado en coaching organizacional', 'Diplomado en neuropsicología']]
+      ['ruben', 'Rubén Carrano', 'Director y CEO', ['Senior Coach Ontológico · FICOP #2850', 'Health coach', 'Máster en neurociencias', 'Empresario', 'Conferencista']],
+      ['lucy', 'Lucy Correa', 'Entrenadora de sede', ['Coach Ontológico · FICOP #8694', 'Terapeuta holística', 'Mastering Coaching Skills', 'Coach ejecutiva y organizacional', 'Gestión de empresas y mercadeo', 'Biodescodificación y constelaciones familiares', 'Empresaria']],
+      ['alejandro', 'Alejandro López', 'Entrenador de sede', ['Coach Ontológico · FICOP #8710', 'Psicólogo', 'Diplomado en formación especializada en talento humano', 'Diplomado en estrategias operativas para el logro de resultados']],
+      ['marysel', 'Marysel Arango', 'Entrenadora de sede', ['Coach Ontológico', 'Ingeniera industrial', 'Consultora organizacional', 'Coach espiritual', 'Terapeuta holística']],
+      ['janneth', 'Janneth Patiño', 'Entrenadora de sede', ['Coach Ontológico', 'Profesional en mercadeo y publicidad', 'Diplomado en coaching gerencial', 'Diplomado en coaching empresarial']],
+      ['william', 'William Sánchez', 'Entrenador de sede', ['Coach Ontológico', 'Tecnólogo en control de calidad de alimentos', 'Técnico en cooperativismo y economía solidaria', 'Empresario', 'Conferencista']],
+      ['sonia', 'Sonia García', 'Entrenadora de sede', ['Coach Ontológico', 'Profesional en administración de empresas', 'Especialización en gerencia educativa', 'Diplomado en PNL', 'Diplomado en alta gerencia', 'Diplomado en coaching organizacional', 'Diplomado en neuropsicología']],
+      ['yuveli', 'Yuveli Jiménez', 'Directora de admisiones', ['Coach Ontológico', 'Técnica en mercadeo y ventas', 'Formación en tanatología', 'Bootcamp de inteligencia artificial', 'Formación en atención al cliente', 'Formación en marketing y publicidad']]
     ]
   };
 
@@ -165,7 +165,7 @@
     ['Equipo', function () {
       return '<p class="al-intro">El staff de ADH Coaching: coaches ontológicos profesionales que acompañan los encuentros, las prácticas y la supervisión. Toca cada tarjeta para ver su formación.</p>' +
         '<div class="al-team">' + A.equipo.map(function (p, i) {
-          return '<button class="al-pers" aria-expanded="false"' + d(i, 50) + '><img src="' + IMG + 'equipo-' + p[0] + '.jpg" alt="' + p[1] + '" loading="lazy" width="480" height="600"><span class="al-pinfo"><b>' + p[1] + '</b><small>' + p[2] + '</small></span><span class="al-pcv">' + p[3].map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</span></button>';
+          return '<button class="al-pers" aria-expanded="false"' + d(i, 50) + '><img src="' + IMG + 'equipo-' + p[0] + '.jpg?v=2" alt="' + p[1] + '" loading="lazy" width="480" height="600"><span class="al-pinfo"><b>' + p[1] + '</b><small>' + p[2] + '</small></span><span class="al-pcv">' + p[3].map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</span></button>';
         }).join('') + '</div>';
     }, function (p) {
       $$('.al-pers', p).forEach(function (b) { b.addEventListener('click', function () { var on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); }); });

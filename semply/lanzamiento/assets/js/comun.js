@@ -99,14 +99,14 @@
       ['assets/img/docentes-mkt/sebastian.webp?v=2', 'Sebastián Beltrán', 'Diseño visual y producción audiovisual con IA', 'Diseñador visual especializado en marketing digital e inteligencia artificial, con más de 6 años de experiencia en creación de contenido y producción audiovisual. Docente universitario de la Universidad Católica de Manizales y coordinador de comunicaciones en un proyecto nacional con la Embajada de Italia, orientado al fortalecimiento digital de emprendimientos rurales juveniles.']
     ],
     coaching: [
-      ['ruben', 'Rubén Carrano', 'Director y CEO de ADH Coaching', 'Senior Coach Ontológico Profesional · FICOP #2850 · Máster en neurociencias'],
-      ['yuveli', 'Yuveli Jiménez', 'Directora de admisiones', 'Coach Ontológico Profesional · Técnica en mercadeo y ventas'],
-      ['lucy', 'Lucy Correa', 'Entrenadora', 'Coach Ontológico Profesional · FICOP #8694 · Coach ejecutiva y organizacional'],
-      ['alejandro', 'Alejandro López', 'Entrenador', 'Coach Ontológico Profesional · FICOP #8710 · Psicólogo'],
-      ['marysel', 'Marysel Arango', 'Entrenadora', 'Coach Ontológico Profesional · Ingeniera industrial · Consultora organizacional'],
-      ['janneth', 'Janneth Patiño', 'Entrenadora', 'Coach Ontológico Profesional · Profesional en mercadeo y publicidad'],
-      ['william', 'William Sánchez', 'Entrenador', 'Coach Ontológico Profesional · Empresario y conferencista'],
-      ['sonia', 'Sonia García', 'Entrenadora', 'Coach Ontológico Profesional · Especialista en gerencia educativa']
+      ['ruben', 'Rubén Carrano', 'Director y CEO de ADH Coaching', 'Senior Coach Ontológico · Health coach · Empresario'],
+      ['lucy', 'Lucy Correa', 'Entrenadora', 'Coach Ontológico · Terapeuta holística · Coach ejecutiva y organizacional'],
+      ['alejandro', 'Alejandro López', 'Entrenador', 'Coach Ontológico · Psicólogo · Especialista en talento humano'],
+      ['marysel', 'Marysel Arango', 'Entrenadora', 'Coach Ontológico · Ingeniera industrial · Terapeuta holística'],
+      ['janneth', 'Janneth Patiño', 'Entrenadora', 'Coach Ontológico · Profesional en mercadeo y publicidad'],
+      ['william', 'William Sánchez', 'Entrenador', 'Coach Ontológico · Empresario · Conferencista'],
+      ['sonia', 'Sonia García', 'Entrenadora', 'Coach Ontológico · Administradora de empresas · Coach organizacional'],
+      ['yuveli', 'Yuveli Jiménez', 'Directora de admisiones', 'Coach Ontológico · Técnica en mercadeo y ventas']
     ]
   };
   S.waLink = function (msg) { return 'https://wa.me/' + S.CONTACTO.wa + '?text=' + encodeURIComponent(msg || 'Hola, quiero información sobre Semply.'); };

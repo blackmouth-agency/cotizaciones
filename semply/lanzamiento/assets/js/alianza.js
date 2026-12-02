@@ -63,7 +63,7 @@
       rej.classList.toggle('docentes-mkt', k === 'marketing');
       if (k === 'coaching') {
         rej.innerHTML = S.DOCENTES.coaching.map(function (d, i) {
-          return '<article class="docente rv in" style="--d:' + (i * 0.04) + 's" data-mira><div class="docente-foto"><img src="' + raiz + 'assets/img/aliado/equipo-' + d[0] + '.jpg" alt="' + S.esc(d[1]) + '" loading="lazy"></div><div class="docente-c"><b>' + S.esc(d[1]) + '</b><span>' + S.esc(d[2]) + '</span><small>' + S.esc(d[3]) + '</small></div></article>';
+          return '<article class="docente rv in" style="--d:' + (i * 0.04) + 's" data-mira><div class="docente-foto"><img src="' + raiz + 'assets/img/aliado/equipo-' + d[0] + '.jpg?v=2" alt="' + S.esc(d[1]) + '" loading="lazy"></div><div class="docente-c"><b>' + S.esc(d[1]) + '</b><span>' + S.esc(d[2]) + '</span><small>' + S.esc(d[3]) + '</small></div></article>';
         }).join('');
         nota.innerHTML = 'Equipo de entrenadores de <b>ADH Coaching</b> para el programa de Coaching Ontológico.';
       } else {

@@ -191,3 +191,9 @@
 .btn.al-ghost{border-color:rgba(255,255,255,.7);color:#fff}
 .btn.al-ghost:hover{background:#fff;color:var(--ink)}
 .al-cta .al-valor{color:#fff;font-size:18px;margin-top:10px}.al-cta .al-valor b{font-family:var(--f-tit,Fredoka),sans-serif;font-size:28px;color:var(--yellow);margin-left:6px}
+
+/* 2-dic-2026: la sección de coaching en el azul de ADH en vez del gris */
+.aliado{background:#285B8B}
+.aliado .lede{color:rgba(255,255,255,.84)}
+.al-stats .stat > span{color:rgba(255,255,255,.74)}
+.al-pcv{background:rgba(40,91,139,.95)}
