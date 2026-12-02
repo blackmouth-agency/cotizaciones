@@ -80,7 +80,7 @@
     rej.addEventListener('click', function (e) { var c = e.target.closest('.gira'); if (c && S.tactil) c.classList.toggle('girada'); });
     rej.addEventListener('keydown', function (e) { var c = e.target.closest('.gira'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.classList.toggle('girada'); } });
     pinta(location.hash === '#docentes-coaching' ? 'coaching' : 'marketing');
-    if (/^#docentes-/.test(location.hash)) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 300);
+    if (/^#docentes-/.test(location.hash)) setTimeout(function () { var cab = document.querySelector('header, .top, .nav'); var alto = cab ? cab.getBoundingClientRect().height : 70; window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - alto - 16, behavior: 'auto' }); }, 300);
   });
 
   /* días de preventa en cualquier texto */
